@@ -1,14 +1,26 @@
 # vendor sysfs access for device-specific hwmon/power/gpu nodes
+# The vendor_sysfs_* types are not defined in every qcom policy tree, so each
+# rule is guarded by the macro sepolicy.mk sets for the types that exist.
+ifdef(`HAS_VENDOR_SYSFS_battery_supply', `
 allow ax_diagnostics vendor_sysfs_battery_supply:dir r_dir_perms;
 allow ax_diagnostics vendor_sysfs_battery_supply:file r_file_perms;
+')
+ifdef(`HAS_VENDOR_SYSFS_devfreq', `
 allow ax_diagnostics vendor_sysfs_devfreq:dir r_dir_perms;
 allow ax_diagnostics vendor_sysfs_devfreq:file r_file_perms;
+')
+ifdef(`HAS_VENDOR_SYSFS_graphics', `
 allow ax_diagnostics vendor_sysfs_graphics:dir r_dir_perms;
 allow ax_diagnostics vendor_sysfs_graphics:file r_file_perms;
+')
+ifdef(`HAS_VENDOR_SYSFS_kgsl', `
 allow ax_diagnostics vendor_sysfs_kgsl:dir r_dir_perms;
 allow ax_diagnostics vendor_sysfs_kgsl:file r_file_perms;
 allow ax_diagnostics vendor_sysfs_kgsl:lnk_file read;
+')
+ifdef(`HAS_VENDOR_SYSFS_kgsl_gpuclk', `
 allow ax_diagnostics vendor_sysfs_kgsl_gpuclk:file r_file_perms;
+')
 
 allow ax_diagnostics sysfs_battery_supply:dir r_dir_perms;
 allow ax_diagnostics sysfs_battery_supply:file r_file_perms;
